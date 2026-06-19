@@ -1,0 +1,23 @@
+[project]
+name = "server"
+version = "0.1.0"
+description = "Example agents for the AG-UI Claude Managed Agents integration"
+license = "MIT"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "ag-ui-claude-managed-agents",
+    "fastapi>=0.100.0",
+    "uvicorn[standard]>=0.23.0",
+    "python-dotenv>=1.0.0",
+]
+
+[tool.uv.sources]
+ag-ui-claude-managed-agents = { path = "../", editable = true }
+
+[project.scripts]
+dev = "server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
